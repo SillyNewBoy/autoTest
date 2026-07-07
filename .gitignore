@@ -1,0 +1,31 @@
+# 向量库（本地生成，体积大）
+chroma_db/
+
+# 模型文件（体积过大，不入库）
+models/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 评测结果输出（运行时生成）
+reports/
+
+# 环境变量
+.env

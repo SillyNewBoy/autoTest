@@ -1,0 +1,815 @@
+{
+  "category_key": "cars",
+  "category_name": "汽车",
+  "pull_time": "260518",
+  "series": {
+    "shangjie": {
+      "series_key": "shangjie",
+      "series_name": "尚界",
+      "products": {
+        "尚界-h5-尚界-h5-纯电-pro": {
+          "product_key": "尚界-h5-尚界-h5-纯电-pro",
+          "product_id": "759621986019",
+          "product_name": "尚界 H5 纯电 Pro",
+          "product_name_short": "尚界 H5 纯电 Pro",
+          "sku_code": "759621986019",
+          "sku_name": "尚界 H5 纯电 Pro",
+          "product_url": "https://hima.auto/shangjie/h5/",
+          "third_level_category_code": "尚界-h5",
+          "specifications": [
+            {
+              "group_name": "主体",
+              "attr_name": "品牌",
+              "attr_value": "尚界"
+            },
+            {
+              "group_name": "主体",
+              "attr_name": "车型",
+              "attr_value": "尚界 H5"
+            },
+            {
+              "group_name": "价格",
+              "attr_name": "建议零售价",
+              "attr_value": "¥ 165,800"
+            },
+            {
+              "group_name": "外观",
+              "attr_name": "外漆颜色",
+              "attr_value": "● / 鎏金黑、月岩灰、云水蓝 / ○ / 陶瓷白、仲夏紫、雅川青"
+            },
+            {
+              "group_name": "内饰",
+              "attr_name": "内饰颜色",
+              "attr_value": "● / 韶华杏、夜阑灰、凝夜紫 / ○ / 赤茶橘"
+            },
+            {
+              "group_name": "能源",
+              "attr_name": "能源类型",
+              "attr_value": "EV（纯电）"
+            },
+            {
+              "group_name": "基本参数",
+              "attr_name": "车身形式",
+              "attr_value": "承载式"
+            },
+            {
+              "group_name": "基本参数",
+              "attr_name": "长 × 宽 × 高（mm）",
+              "attr_value": "4780 × 1910 × 1657"
+            },
+            {
+              "group_name": "基本参数",
+              "attr_name": "轴距（mm）",
+              "attr_value": "2840"
+            },
+            {
+              "group_name": "基本参数",
+              "attr_name": "整备质量（kg）",
+              "attr_value": "1985"
+            },
+            {
+              "group_name": "基本参数",
+              "attr_name": "座位数（个）",
+              "attr_value": "5"
+            },
+            {
+              "group_name": "储物空间",
+              "attr_name": "电动前备箱",
+              "attr_value": "●（支持 Knock-knock 开启） / （124 L）"
+            },
+            {
+              "group_name": "储物空间",
+              "attr_name": "单开式中央扶手箱",
+              "attr_value": "● / （8.2L）"
+            },
+            {
+              "group_name": "储物空间",
+              "attr_name": "副驾手套箱",
+              "attr_value": "● / （7.7L）"
+            },
+            {
+              "group_name": "储物空间",
+              "attr_name": "中控下方开放式储物空间",
+              "attr_value": "● / （15.1L）"
+            },
+            {
+              "group_name": "储物空间",
+              "attr_name": "后备箱储物容积",
+              "attr_value": "● / （二排可对折，601 L~1837 L）"
+            },
+            {
+              "group_name": "储物空间",
+              "attr_name": "后备厢盖板下方储物箱",
+              "attr_value": "● / （80 L）"
+            },
+            {
+              "group_name": "储物空间",
+              "attr_name": "独立杯架",
+              "attr_value": "4 个 / （前排中控处 2 个，后排座椅中央扶手 2 个）"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "CLTC 综合续航里程（km）",
+              "attr_value": "—"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "WLTC 综合续航里程（km）",
+              "attr_value": "—"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "CLTC 纯电续航里程（满电）（km）",
+              "attr_value": "535"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "WLTC 纯电续航里程（满电）（km）",
+              "attr_value": "—"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "0-100 km/h 加速时间（s）",
+              "attr_value": "7.9"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "100-0 km/h 制动距离（m）",
+              "attr_value": "35.12"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "转弯半径（m）",
+              "attr_value": "5.4"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "最高车速（km/h）",
+              "attr_value": "190"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "增程器",
+              "attr_value": "—"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "驾驶模式",
+              "attr_value": "节能/舒适/运动/个性化"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "车辆模式",
+              "attr_value": "纯电"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "驱动形式",
+              "attr_value": "单电机后驱"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "后驱电动机",
+              "attr_value": "永磁同步"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "电动机最大功率（kW）",
+              "attr_value": "150"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "电动机最大扭矩（N·m）",
+              "attr_value": "350"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "电压平台",
+              "attr_value": "400V"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "电池类型",
+              "attr_value": "磷酸铁锂电池"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "电芯品牌",
+              "attr_value": "宁德时代"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "电池容量（kWh）",
+              "attr_value": "64.6"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "燃油标号",
+              "attr_value": "—"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "油箱容积（L）",
+              "attr_value": "—"
+            },
+            {
+              "group_name": "动力系统",
+              "attr_name": "排放标准",
+              "attr_value": "—"
+            },
+            {
+              "group_name": "底盘系统",
+              "attr_name": "前悬架",
+              "attr_value": "麦弗逊式独立悬架"
+            },
+            {
+              "group_name": "底盘系统",
+              "attr_name": "后悬架",
+              "attr_value": "五连杆式独立悬架"
+            },
+            {
+              "group_name": "底盘系统",
+              "attr_name": "电子驻车制动",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "底盘系统",
+              "attr_name": "转向助力模式",
+              "attr_value": "●（舒适/标准/运动）"
+            },
+            {
+              "group_name": "底盘系统",
+              "attr_name": "制动器/制动盘",
+              "attr_value": "前、后通风盘式"
+            },
+            {
+              "group_name": "安全配置",
+              "attr_name": "前排安全带",
+              "attr_value": "● 双预紧限力 + DLT 动态锁舌"
+            },
+            {
+              "group_name": "安全配置",
+              "attr_name": "儿童安全座椅接口",
+              "attr_value": "二排 ISOFIX 儿童安全座椅接口 × 2"
+            },
+            {
+              "group_name": "安全配置",
+              "attr_name": "全车安全带未系提醒",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "安全配置",
+              "attr_name": "驾驶员正面气囊 × 1",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "安全配置",
+              "attr_name": "副驾驶员正面气囊 × 1",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "安全配置",
+              "attr_name": "三腔远端气囊 × 1",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "安全配置",
+              "attr_name": "前排（左/右）侧气囊 × 2",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "安全配置",
+              "attr_name": "前后排（左/右）侧气帘 × 2",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "安全配置",
+              "attr_name": "DVR行车记录仪",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶硬件配置",
+              "attr_name": "辅助驾驶系统",
+              "attr_value": "● 华为乾崑智驾 ADS 4 基础版"
+            },
+            {
+              "group_name": "辅助驾驶硬件配置",
+              "attr_name": "激光雷达",
+              "attr_value": "—"
+            },
+            {
+              "group_name": "辅助驾驶硬件配置",
+              "attr_name": "毫米波雷达",
+              "attr_value": "● 3 个 4D 毫米波雷达"
+            },
+            {
+              "group_name": "辅助驾驶硬件配置",
+              "attr_name": "超声波雷达",
+              "attr_value": "● 12 颗"
+            },
+            {
+              "group_name": "辅助驾驶硬件配置",
+              "attr_name": "高感知摄像头",
+              "attr_value": "前视 × 2 个 + 侧视 × 4 个 + 环视 × 4 个"
+            },
+            {
+              "group_name": "辅助驾驶硬件配置",
+              "attr_name": "高精度定位",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "盲区监测（BSD）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "开门预警（DOW）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "前向碰撞预警（FCW）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "自动紧急制动（AEB）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "后向横穿碰撞提示（RCTA）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "后向横穿碰撞制动（RCTB）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "前向横穿碰撞提示（FCTA）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "前向横穿碰撞制动（FCTB）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "后向碰撞预警 （RCW）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "后向自动紧急制动（RAEB）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "低速自动紧急制动（LAEB）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "车道偏离预警（LDW）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "车道保持辅助（LKA）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "紧急车道保持辅助（ELKA）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "交通标志识别 (TSR)",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "超速告警（TSA）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "交通灯识别（TLR）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "侧向障碍物防碰撞（LOCP）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "异形障碍物自动紧急制动（GAEB）",
+              "attr_value": "—"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "路面自适应 AEB",
+              "attr_value": "—"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "防误踩加速踏板",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "紧急转向辅助（ESA）",
+              "attr_value": "—"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "增强型自动紧急转向（eAES）",
+              "attr_value": "—"
+            },
+            {
+              "group_name": "辅助驾驶主动安全",
+              "attr_name": "驾驶员失能辅助",
+              "attr_value": "—"
+            },
+            {
+              "group_name": "辅助驾驶泊车",
+              "attr_name": "360° 全景环视 （AVM）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶泊车",
+              "attr_name": "透明底盘",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶泊车",
+              "attr_name": "泊车辅助（APA）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶泊车",
+              "attr_name": "遥控泊车辅助（RPA）",
+              "attr_value": "● 遥控泊入/泊出辅助（支持垂直、平行、斜列车位） / ● 遥控直行辅助 / ● 离车泊入辅助（仅支持地库车位）"
+            },
+            {
+              "group_name": "辅助驾驶泊车",
+              "attr_name": "循迹倒车辅助（RA）",
+              "attr_value": "—"
+            },
+            {
+              "group_name": "辅助驾驶泊车",
+              "attr_name": "机械车位泊车辅助",
+              "attr_value": "—"
+            },
+            {
+              "group_name": "辅助驾驶泊车",
+              "attr_name": "代客泊车辅助（AVP）",
+              "attr_value": "○"
+            },
+            {
+              "group_name": "辅助驾驶巡航",
+              "attr_name": "自适应巡航辅助（ACC）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶巡航",
+              "attr_name": "高速车道巡航辅助（Highway LCC）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶巡航",
+              "attr_name": "高速领航辅助（Highway NCA）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶巡航",
+              "attr_name": "城区车道巡航辅助（City LCC）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "辅助驾驶巡航",
+              "attr_name": "城区车道巡航辅助增强（City LCC PLUS）",
+              "attr_value": "○"
+            },
+            {
+              "group_name": "辅助驾驶巡航",
+              "attr_name": "城区智能变道辅助",
+              "attr_value": "○"
+            },
+            {
+              "group_name": "辅助驾驶巡航",
+              "attr_name": "城区领航辅助（City NCA）",
+              "attr_value": "—"
+            },
+            {
+              "group_name": "辅助驾驶巡航",
+              "attr_name": "车位到车位领航辅助",
+              "attr_value": "—"
+            },
+            {
+              "group_name": "辅助驾驶其它",
+              "attr_name": "哨兵模式",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "外部配置",
+              "attr_name": "轮胎轮毂",
+              "attr_value": "● 19 英寸低风阻轮毂 / （配 235/55 R19 轮胎） / ○ 20 英寸多辐轮毂 / （配 245/50 R20 静音轮胎） / ○ 20 英寸黑曜多辐轮毂，含 20 英寸黑曜多辐轮毂和黑曜运动套件 / （配 245/50 R20 静音轮胎）"
+            },
+            {
+              "group_name": "外部配置",
+              "attr_name": "主动进气格栅",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "外部配置",
+              "attr_name": "天窗",
+              "attr_value": "不可开启式全景天窗 + 电动遮阳帘"
+            },
+            {
+              "group_name": "外部配置",
+              "attr_name": "全车玻璃",
+              "attr_value": "前风挡双层隔音玻璃 / 前门双层隔音玻璃 / 全景天窗双层隔音玻璃"
+            },
+            {
+              "group_name": "外部配置",
+              "attr_name": "前雨量感应式无骨雨刮",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "外部配置",
+              "attr_name": "机械式门把手",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "外部配置",
+              "attr_name": "后备箱开启及关闭方式",
+              "attr_value": "电动，支持脚踢电动开启尾门"
+            },
+            {
+              "group_name": "外部配置",
+              "attr_name": "无边框外后视镜",
+              "attr_value": "● 电动调节/折叠/加热/位置记忆/倒车自动下翻"
+            },
+            {
+              "group_name": "外部配置",
+              "attr_name": "防眩目内后视镜",
+              "attr_value": "● 手动"
+            },
+            {
+              "group_name": "外部配置",
+              "attr_name": "前后挡风除霜功能",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "灯光配置",
+              "attr_name": "L 型灵眸大灯",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "灯光配置",
+              "attr_name": "双平行线贯穿尾灯",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "灯光配置",
+              "attr_name": "辅助驾驶灯",
+              "attr_value": "● 4 颗（ 前 × 2 个 + 后 × 2 个）"
+            },
+            {
+              "group_name": "灯光配置",
+              "attr_name": "发光 Logo 前标",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "灯光配置",
+              "attr_name": "自动远近光切换（HMA）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "灯光配置",
+              "attr_name": "LED 转向灯",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "灯光配置",
+              "attr_name": "LED 侧转向灯",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "灯光配置",
+              "attr_name": "LED 后组合侧围灯",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "灯光配置",
+              "attr_name": "高位制动灯",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "灯光配置",
+              "attr_name": "LED 后雾灯",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "灯光配置",
+              "attr_name": "舱内 LED 随动氛围灯",
+              "attr_value": "● 256 色"
+            },
+            {
+              "group_name": "灯光配置",
+              "attr_name": "化妆镜与灯光",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "内部配置",
+              "attr_name": "10.25 英寸仪表屏",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "内部配置",
+              "attr_name": "15.6 英寸 2k 中控屏",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "内部配置",
+              "attr_name": "音响系统",
+              "attr_value": "12 扬声器"
+            },
+            {
+              "group_name": "内部配置",
+              "attr_name": "星环散射体",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "内部配置",
+              "attr_name": "车内麦克风",
+              "attr_value": "● 4个（前 2 个，后 2 个）"
+            },
+            {
+              "group_name": "内部配置",
+              "attr_name": "多功能方向盘",
+              "attr_value": "●（脱手检测、振动提醒、一键开启智驾辅助、支持自定义功能按键）"
+            },
+            {
+              "group_name": "内部配置",
+              "attr_name": "手动方向盘可调",
+              "attr_value": "●（上下 + 前后）"
+            },
+            {
+              "group_name": "内部配置",
+              "attr_name": "方向盘加热",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "内部配置",
+              "attr_name": "双温区空调",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "内部配置",
+              "attr_name": "消毒杀菌空调系统",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "座椅配置",
+              "attr_name": "座椅材质",
+              "attr_value": "仿皮"
+            },
+            {
+              "group_name": "座椅配置",
+              "attr_name": "主驾座椅",
+              "attr_value": "6 向电动调节 / （前后调节 2 向 + 背靠调节 2 向 + 高低调节 2 向）"
+            },
+            {
+              "group_name": "座椅配置",
+              "attr_name": "副驾座椅",
+              "attr_value": "4 向电动调节 / （前后调节 2 向 + 背靠调节 2 向）"
+            },
+            {
+              "group_name": "座椅配置",
+              "attr_name": "二排座椅",
+              "attr_value": "手动二档靠背可调（椅背角度27°，32°）"
+            },
+            {
+              "group_name": "座椅配置",
+              "attr_name": "二排座椅中央扶手",
+              "attr_value": "● （含两个杯托）"
+            },
+            {
+              "group_name": "座椅配置",
+              "attr_name": "座椅通风",
+              "attr_value": "●（主驾 + 副驾）"
+            },
+            {
+              "group_name": "座椅配置",
+              "attr_name": "座椅加热",
+              "attr_value": "●（主驾 + 副驾）"
+            },
+            {
+              "group_name": "座椅配置",
+              "attr_name": "主驾座椅记忆 + 迎宾功能",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "座椅配置",
+              "attr_name": "副驾魔吸车载接口（HUAWEI MagLink）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "便捷体验",
+              "attr_name": "手机无线充电",
+              "attr_value": "●（1 x HUAWEI Super Charge 50 W）"
+            },
+            {
+              "group_name": "便捷体验",
+              "attr_name": "有线充电",
+              "attr_value": "●（3 个；前排 1 x 66 W Type-C + 后排 1 × 66 W + 1 × 15 W Type-C ）"
+            },
+            {
+              "group_name": "便捷体验",
+              "attr_name": "舱内数据接口",
+              "attr_value": "1 个 USB 2.0-DVR TF 卡接口 / 1 个 USB 2.0 Type-A 15 W 数据/供电接口"
+            },
+            {
+              "group_name": "便捷体验",
+              "attr_name": "12V 车载电源",
+              "attr_value": "●（后备箱 × 1）"
+            },
+            {
+              "group_name": "便捷体验",
+              "attr_name": "GPS 导航",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "便捷体验",
+              "attr_name": "DMS 人脸识别",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "便捷体验",
+              "attr_name": "星闪遥控实体钥匙",
+              "attr_value": "○"
+            },
+            {
+              "group_name": "便捷体验",
+              "attr_name": "手机蓝牙钥匙",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "便捷体验",
+              "attr_name": "手机星闪钥匙",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "便捷体验",
+              "attr_name": "手表蓝牙钥匙",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "便捷体验",
+              "attr_name": "手表星闪钥匙",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "便捷体验",
+              "attr_name": "NFC 卡片钥匙",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "便捷体验",
+              "attr_name": "机械钥匙",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "便捷体验",
+              "attr_name": "营地供电模式（V2L）",
+              "attr_value": "●"
+            },
+            {
+              "group_name": "便捷体验",
+              "attr_name": "充电桩",
+              "attr_value": "○"
+            },
+            {
+              "group_name": "原厂售后精品",
+              "attr_name": "前门照地灯",
+              "attr_value": "○"
+            },
+            {
+              "group_name": "原厂售后精品",
+              "attr_name": "ETC",
+              "attr_value": "○"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

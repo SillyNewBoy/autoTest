@@ -1,0 +1,128 @@
+{
+"tt": "轻轻一合，守护您的隐私",
+"isAgentUsed": "0",
+"resourceId": "0e37e0db871f4bb4a972dbed3b02d995",
+"sourceFileName": "",
+"opType": "1",
+"sendEnv": "prod",
+"platformType": "1",
+"typeName": "webqa",
+"imageAllTag": 1,
+"baseId": "d51f639eed5b40d2978ce857549455e0",
+"source": "1",
+"simProblems": ["轻轻一合，守护您的隐私"],
+"referenceSourceLogoStatus": 2,
+"updater": "online",
+"dataSourceId": "25",
+"update_time": "2025-10-22 22:15:32",
+"send_status": 1.0,
+"pre_index_status": "1",
+"id": "97aff75e6837c9be2ee34201bf176a5d",
+"sendNum": 2.0,
+"baseName": "玩机3C知识库-手册",
+"prod_index_status": "0",
+"ctt": {
+"data_tag": [{
+"系统版本": "HarmonyOS 6.0",
+"产品": "手机",
+"型号": "HUAWEI Pocket 2 艺术定制版"
+}, {
+"系统版本": "HarmonyOS 6.0",
+"产品": "手机",
+"型号": "HUAWEI Pocket 2"
+}
+],
+"评论数": "0",
+"videoInfo": [],
+"正文": "轻轻一合，守护您的隐私\n<图标466981dd7434c4bed952ff8b3a3e0832>\n轻轻一合，守护您的隐私\n打开超级隐私模式，遇到需要参加机密会议等高保密情况时，折叠手机即可防止应用使用摄像头、麦克风和位置信息，获得更高级别的隐私保护。\n<图标cc01bdfbc0c126d9661596fb1b6b86a6>方法\n进入设置 > 隐私和安全 > 超级隐私模式，选择仅折叠时保护。",
+"icon2file": [{
+"<图标cc01bdfbc0c126d9661596fb1b6b86a6>": {
+"node": "uicontrol",
+"width": "22",
+"preText": "",
+"afterText": "方法",
+"obsurl": "https://search-img-drcn.dbankcdn.com/90546f8672614d4367bc54bddf19a4ad_mps",
+"pic_type": "1",
+"placeHolder": "<图标cc01bdfbc0c126d9661596fb1b6b86a6>",
+"url": "https://tips-p01-drcn.dbankcdn.cn/MODEL/DOC/C00B031/resource/card/202512210oc4Ys/zh-cn/image/common/buttons/fig_method.png",
+"height": "22",
+"pic_name": "fig_method.png",
+"图标分类": "示意图",
+"图标含义": ""
+}
+}, {
+"<图标466981dd7434c4bed952ff8b3a3e0832>": {
+"img_md5": "466981dd7434c4bed952ff8b3a3e0832",
+"preText": "",
+"afterText": "",
+"obsurl": "https://search-img-drcn.dbankcdn.com/a8544f4ba38ff533b81f5ea3eefcf2e0_mps",
+"pic_type": "2",
+"placeHolder": "<图标466981dd7434c4bed952ff8b3a3e0832>",
+"url": "https://tips-p01-drcn.dbankcdn.cn/MODEL/DOC/C00B031/resource/card/202512210oc4Ys/zh-cn/image/figure/10044537_f002_SuperPrivacyMode.png",
+"pic_name": "10044537_f002_SuperPrivacyMode.png",
+"图标分类": "示意图",
+"图标含义": ""
+}
+}
+],
+"权限范围": "外部公开",
+"发布日期": "2025-10-21 00:00:00",
+"step_tag": [{
+"系统版本": "harmony6",
+"产品": "手机",
+"型号": "HUAWEI Pocket 2 艺术定制版",
+"step": "设置 > 隐私和安全 > 超级隐私模式"
+}, {
+"系统版本": "harmony6",
+"产品": "手机",
+"型号": "HUAWEI Pocket 2",
+"step": "设置 > 隐私和安全 > 超级隐私模式"
+}
+],
+"点赞数": "0",
+"适用区域": "China",
+"关键字": "权限 关闭权限 仅折叠时保护 应用权限 隐私 保密 私密会谈 隐私数据 关闭摄像头权限 保密会议 超级隐私模式 方法 重要会谈 轻轻一合，守护您的隐私 敏感权限 重要会议 设置>隐私和安全>超级隐私模式 隐私管理",
+"分段正文": [{
+"内容关键词": ["权限", "关闭权限", "仅折叠时保护", "应用权限", "隐私", "保密", "私密会谈", "隐私数据", "关闭摄像头权限", "保密会议", "超级隐私模式", "方法", "重要会谈", "轻轻一合，守护您的隐私", "敏感权限", "重要会议", "隐私管理"],
+"title": "轻轻一合，守护您的隐私",
+"body": "轻轻一合，守护您的隐私\n<图标466981dd7434c4bed952ff8b3a3e0832>\n轻轻一合，守护您的隐私\n打开超级隐私模式，遇到需要参加机密会议等高保密情况时，折叠手机即可防止应用使用摄像头、麦克风和位置信息，获得更高级别的隐私保护。\n<图标cc01bdfbc0c126d9661596fb1b6b86a6>方法\n进入设置 > 隐私和安全 > 超级隐私模式，选择仅折叠时保护。"
+}
+],
+"浏览数": "0",
+"referenceSource": {
+"applink": "",
+"displayName": "玩机技巧",
+"superlink": "",
+"deeplink": "hwtips://tips.page/detail?funNum=SF-10044537_f002",
+"originalLogo": "https://search-img-drcn.dbankcdn.com/tmp/upload/com_huawei_android_tips.png",
+"weblink": "https://tips-drcn.platform.dbankcloud.cn/hwtips/topics?lang=zh-cn&productRegion=tips_LEM_domestic&funNum=SF-10044537_f002&docVersion=C00B031&os=HarmonyOS6.0&jumpPage=302",
+"logo": "https://search-img-drcn.dbankcdn.com/cd37d47029abef1869cf0e9d7ad3c416_mps",
+"title": "轻轻一合，守护您的隐私",
+"ohDeeplink": "hwtips://com.huawei.hmos.tips.app?funNum=SF-10044537_f002&type=91"
+},
+"正文-文字化": "轻轻一合，守护您的隐私\n\n轻轻一合，守护您的隐私\n打开超级隐私模式，遇到需要参加机密会议等高保密情况时，折叠手机即可防止应用使用摄像头、麦克风和位置信息，获得更高级别的隐私保护。\n方法\n进入设置 > 隐私和安全 > 超级隐私模式，选择仅折叠时保护。"
+},
+"creator": "online",
+"create_time": "2025-10-22 22:15:32",
+"dataType": "2",
+"externalId": "50ec0224-88fc-4185-842d-9bad7aecac8f",
+"active": true,
+"updateTime": "2025-10-22T22:12:02.000+08:00",
+"entityId": "ZH-CN|HARMONYOS6.0|TIPS_LEM_DOMESTIC|C00B031|SF-10044537_F002",
+"strong_td": [],
+"doc_id": "ZH-CN|HARMONYOS6.0|TIPS_LEM_DOMESTIC|C00B031|SF-10044537_F002",
+"dataSourceName": "玩机手册知识",
+"url": "https://tips-drcn.platform.dbankcloud.cn/hwtips/topics?lang=zh-cn&productRegion=tips_LEM_domestic&funNum=SF-10044537_f002&docVersion=C00B031&os=HarmonyOS6.0&jumpPage=302",
+"need_async": false,
+"orgDocId": "62ddbf6b1e5d6eb6916053584e5aca2db172530c6e7a732ddb9e467a9d0bffbe",
+"last_update_time": "2025-10-22 22:12:02",
+"ori_data_id": "97aff75e6837c9be2ee34201bf176a5d",
+"transType": "1",
+"funNum": "SF-10044537_f002",
+"createTime": "2025-10-22 22:12:02",
+"schemaId": "100100",
+"isSend": 1,
+"dataSourceType": "2",
+"dsn": "华为手册",
+"resourceType": "2"
+}
