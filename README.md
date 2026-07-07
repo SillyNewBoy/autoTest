@@ -70,12 +70,23 @@
 （question / model_answer / category）
         │
         ▼
-① RAG 检索
-   用 question 在向量库中检索 Top-3 最相关 chunk
-   作为后续 Judge 的参考依据
+① 原子声明提取（LLM）
+   将 model_answer 拆分为可独立验证的原子事实声明
+   例："型号A屏幕6.1英寸"、"支持快充"、"电池容量3000mAh"
+   ※ 表格内容按「行头×列头×值」展开，每格一条声明
         │
         ▼
-② 4 个维度并行调用 Judge API（Qwen3.5-27B）
+② 逐条声明 RAG 检索（本地向量库）
+   每条声明在本地向量库中检索 Top-K 相关 chunk
+   多条声明结果合并去重，按相似度降序保留 Top-N
+        │
+   未命中？（可选）
+        │ ▼
+        │ Web 搜索兜底（enabled=true 时生效）
+        │ 用声明作查询词，从互联网检索参考资料
+        │
+        ▼
+③ 4 个维度并行调用 Judge API（Qwen3.5-27B）
    ┌─────────────┬─────────────┬─────────────┬─────────────┐
    │  相关性      │  正确性      │  信息量      │  一致性      │
    │  （严格）    │  （严格）    │  （宽松）    │  （宽松）    │
@@ -83,7 +94,7 @@
    └─────────────┴─────────────┴─────────────┴─────────────┘
         │
         ▼
-③ 汇总结果，实时写入输出 CSV
+④ 汇总结果，实时写入输出 CSV
    全部通过 → overall_pass = True
    任一不通过 → overall_pass = False，记录失败维度
 ```
@@ -107,10 +118,12 @@
 
 | 技术 | 组件 | 作用 |
 |------|------|------|
-| **BGE-M3** | `rag/embedder.py` | 将文本转为向量，支持中英文混合，专为检索优化，比 OpenAI Embedding 更适合中文产品文档 |
-| **ChromaDB** | `rag/indexer.py` / `rag/retriever.py` | 本地向量数据库，零运维，持久化存储，支持语义相似度检索 |
-| **RAG** | `rag/retriever.py` | 检索增强：用问题在知识库中找最相关的官方内容，解决 Judge 无参考依据的问题 |
-| **LLM-as-Judge** | `evaluators/dimensions.py` | 用大模型替代人工打分，通过精心设计的 Prompt 控制判断标准的严格程度 |
+| **BGE-M3** | `rag/embedder.py` | 将文本转为向量，支持中英文混合，专为检索优化 |
+| **ChromaDB** | `rag/indexer.py` / `rag/retriever.py` | 本地向量数据库，零运维，持久化存储 |
+| **原子声明提取** | `evaluators/claim_extractor.py` | 将 model_answer 拆分为可独立验证的原子事实，支持表格展开（行×列→声明） |
+| **按声明检索** | `runner.py` | 每条声明单独检索，合并去重，解决长回复信息量大时单次查询覆盖不全的问题 |
+| **Web 搜索兜底** | `utils/web_searcher.py` | 本地向量库未命中时，自动用声明作查询词搜索互联网，支持 Tavily / DuckDuckGo |
+| **LLM-as-Judge** | `evaluators/dimensions.py` | 用大模型替代人工打分，通过 Prompt 控制判断标准严格程度 |
 | **vLLM** | `evaluators/judge_client.py` | 高性能 LLM 推理框架，部署 Qwen3.5-27B，提供 OpenAI 兼容接口 |
 | **并发执行** | `runner.py` | 4 个评测维度并行调用 Judge API，单条数据评测时间缩短为串行的 1/4 |
 | **增量写入** | `runner.py` | 每条评测完立即刷盘，中途崩溃不丢已完成数据 |
@@ -129,10 +142,9 @@ autoTest/
 ├── runner.py                    # 【步骤2】执行自动化评测
 │
 ├── data/                        # 知识库原始数据（放你的 JSON 文件）
-│   ├── 3C规格参数.json
-│   └── 玩机手册.json
 │
 ├── prompts/                     # 评测 Prompt（可直接编辑调整判断标准）
+│   ├── claim_extraction.txt     # 原子声明提取 Prompt（含表格展开规则）
 │   ├── relevance.txt            # 相关性评测 Prompt
 │   ├── correctness.txt          # 正确性评测 Prompt
 │   ├── completeness.txt         # 信息量评测 Prompt
@@ -145,10 +157,12 @@ autoTest/
 │
 ├── evaluators/                  # 评测模块
 │   ├── judge_client.py          # vLLM HTTP 客户端（含重试、降级）
+│   ├── claim_extractor.py       # 原子声明提取器（支持表格）
 │   └── dimensions.py            # 4 个维度评测逻辑
 │
 ├── utils/
-│   └── logger.py                # 统一日志配置
+│   ├── logger.py                # 统一日志配置
+│   └── web_searcher.py          # Web 搜索兜底（Tavily / DuckDuckGo）
 │
 └── chroma_db/                   # 向量库持久化目录（自动生成，勿手动删除）
 ```
@@ -196,9 +210,23 @@ judge_api:
   timeout: 60                                 # 单次请求超时秒数，27B 模型建议 ≥ 60
   max_retries: 3                              # 失败自动重试次数
 
+# ── 原子声明提取配置 ───────────────────────────────────────────
+claim_extraction:
+  max_claims: 8          # answer 中最多提取的原子声明数；表格内容多时建议调到 16~20
+  top_k_per_claim: 2     # 每条声明检索的 chunk 数
+  dedupe_max_chunks: 10  # 所有声明结果合并去重后保留的最大 chunk 总数
+
+# ── Web 搜索兜底配置（本地向量库未命中时启用） ────────────────────
+web_search:
+  enabled: false                # 默认关闭；改为 true 即可开启
+  backend: "tavily"             # "tavily"（推荐）或 "duckduckgo"（免费无需 key）
+  api_key: ""                   # tavily 必填，从 https://tavily.com 获取免费 key
+                                # 也可通过环境变量 TAVILY_API_KEY 传入
+  max_results_per_claim: 2      # 每条声明的最大搜索结果数
+
 # ── 评测并发配置 ──────────────────────────────────────────────
 evaluation:
-  max_workers: 4              # 单条数据内4个维度的并发线程数，不建议超过 8
+  max_workers: 4              # 单条数据内 4 个维度的并发线程数，不建议超过 8
 
 # ── Prompt 文件配置 ───────────────────────────────────────────
 prompts:
@@ -429,8 +457,10 @@ python runner.py --input 批跑结果.csv --output 评测结果.csv
 |------|------|------|
 | `overall_pass` | bool | 是否完全通过（4 个维度全部通过才为 True） |
 | `failed_dimensions` | string | 不通过的维度名，逗号分隔；全部通过时为空 |
-| `no_hit` | bool | RAG 检索未有效命中（相似度低于阈值），True 时正确性/信息量无法判断 |
+| `extracted_claims` | string | 从 model_answer 提取的原子声明列表（JSON 数组） |
 | `retrieved_chunks` | string | 检索到的参考内容摘要（各 chunk 前 200 字符） |
+| `no_hit` | bool | 所有声明均未有效命中（本地 + Web 均无结果），True 时正确性/信息量无法判断 |
+| `chunk_source` | string | 参考资料来源：`local`（本地向量库）/ `web`（Web 搜索兜底）/ `none`（无命中） |
 | `relevance_pass` | bool | 相关性是否通过 |
 | `relevance_reason` | string | 相关性 Judge 给出的判断理由 |
 | `correctness_pass` | bool | 正确性是否通过 |
@@ -465,15 +495,25 @@ Mate70售价多少,Mate70售价6499元起,3c_spec,True,,False,True,True,True,Tru
 
 ### Prompt 变量说明
 
-| 文件 | 可用变量 |
-|------|---------|
-| `relevance.txt` | `{query}` `{answer}` |
-| `correctness.txt` | `{query}` `{answer}` `{ref_text}` |
-| `completeness.txt` | `{query}` `{answer}` `{ref_text}` `{steps_hint}` |
-| `consistency.txt` | `{answer}` |
+| 文件 | 可用变量 | 说明 |
+|------|---------|------|
+| `claim_extraction.txt` | `{answer}` `{max_claims}` | 原子声明提取，含表格展开规则 |
+| `relevance.txt` | `{query}` `{answer}` | 相关性评测 |
+| `correctness.txt` | `{query}` `{answer}` `{ref_text}` | 正确性评测 |
+| `completeness.txt` | `{query}` `{answer}` `{ref_text}` `{steps_hint}` | 信息量评测 |
+| `consistency.txt` | `{answer}` | 一致性评测 |
 
-- `{ref_text}`：RAG 检索到的 Top-K chunk 文本，用 `---` 分隔
-- `{steps_hint}`：从手册 metadata 中提取的结构化操作步骤，仅 manual 类有值
+- `{ref_text}`：按声明检索到的 chunk 文本，用 `---` 分隔
+- `{steps_hint}`：从手册 metadata 提取的结构化操作步骤，仅 manual 类有值
+
+### 表格处理说明
+
+`claim_extraction.txt` 内置了表格展开规则：回答中的每个表格单元格会被展开为独立声明，格式为 `"{行主体} 的 {列属性} 为 {值}"`。表格较大时建议调大 `max_claims`：
+
+```yaml
+claim_extraction:
+  max_claims: 20   # 默认 8，表格多时调大
+```
 
 ### 调整判断标准
 
@@ -508,8 +548,43 @@ embedding:
 
 **Q: no_hit 比例高怎么办？**
 
-说明知识库覆盖不足，需补充对应产品的 JSON 数据后重新运行 `build_index.py`。  
-可先统计 `no_hit=True` 的问题涉及哪些产品，优先补充覆盖率低的型号。
+优先补充本地知识库覆盖，重新运行 `build_index.py`。  
+也可开启 Web 搜索兜底作为临时方案：
+
+```yaml
+web_search:
+  enabled: true
+  backend: "duckduckgo"   # 免费无需 key
+```
+
+**Q: 如何开启 Web 搜索兜底？**
+
+1. 选择后端：
+   - **Tavily（推荐）**：注册 [tavily.com](https://tavily.com) 获取免费 key（1000次/月），填入 `web_search.api_key`，或设置环境变量 `TAVILY_API_KEY`
+   - **DuckDuckGo（完全免费）**：无需 key，直接设置 `backend: "duckduckgo"`
+
+2. 安装依赖：
+```bash
+pip install tavily-python      # Tavily 后端
+# 或
+pip install duckduckgo-search  # DuckDuckGo 后端
+```
+
+3. 修改 `config.yaml`：
+```yaml
+web_search:
+  enabled: true
+  backend: "tavily"      # 或 "duckduckgo"
+  api_key: "tvly-xxx"    # Tavily 时填入
+```
+
+**Q: chunk_source 字段是什么含义？**
+
+| 值 | 含义 |
+|----|------|
+| `local` | 参考资料来自本地向量库 |
+| `web` | 本地未命中，参考资料来自 Web 搜索兜底 |
+| `none` | 本地和 Web 均无有效结果，正确性/信息量评测不可信 |
 
 **Q: Judge 调用报超时？**
 

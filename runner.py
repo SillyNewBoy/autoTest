@@ -9,12 +9,14 @@ import yaml
 import json
 import concurrent.futures
 import pandas as pd
-from typing import Dict, Any
+from typing import List, Dict, Any, Tuple
 
 from rag.embedder import Embedder
 from rag.retriever import Retriever
 from evaluators.judge_client import JudgeClient
 from evaluators.dimensions import DimensionEvaluator
+from evaluators.claim_extractor import ClaimExtractor
+from utils.web_searcher import WebSearcher
 from utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -25,21 +27,81 @@ def load_config(config_path: str = "config.yaml") -> Dict:
         return yaml.safe_load(f)
 
 
+def retrieve_by_claims(
+    claims: List[str],
+    retriever: Retriever,
+    category: str,
+    top_k_per_claim: int,
+    dedupe_max_chunks: int,
+) -> Tuple[List[Dict], bool]:
+    """
+    对每条原子声明分别检索，合并去重后返回
+
+    Args:
+        claims:           原子声明列表
+        retriever:        Retriever 实例
+        category:         数据类别（"3c_spec" 或 "manual"）
+        top_k_per_claim:  每条声明检索的 chunk 数
+        dedupe_max_chunks: 去重合并后保留的最大 chunk 总数
+
+    Returns:
+        (merged_chunks, any_hit) — 去重后按相似度降序排列的 chunk 列表，以及是否有任意命中
+    """
+    seen_texts: set = set()
+    merged: List[Dict] = []
+    any_hit = False
+
+    for claim in claims:
+        result = retriever.retrieve(claim, category, top_k=top_k_per_claim)
+        if result["hit"]:
+            any_hit = True
+        for chunk in result["chunks"]:
+            if chunk["text"] not in seen_texts:
+                seen_texts.add(chunk["text"])
+                merged.append(chunk)
+
+    # 按相似度降序，保留 top dedupe_max_chunks
+    merged.sort(key=lambda c: c["score"], reverse=True)
+    return merged[:dedupe_max_chunks], any_hit
+
+
 def eval_single_row(
     row: Dict[str, Any],
     retriever: Retriever,
     evaluator: DimensionEvaluator,
-    top_k: int,
+    claim_extractor: ClaimExtractor,
+    top_k_per_claim: int,
+    dedupe_max_chunks: int,
+    max_claims: int,
     max_workers: int = 4,
+    web_searcher: "WebSearcher | None" = None,
 ) -> Dict[str, Any]:
-    """对单条测试数据执行完整 4 维评测"""
+    """对单条测试数据执行完整 4 维评测（基于 answer 原子声明检索，支持 Web 兜底）"""
     query    = str(row.get("question", ""))
     answer   = str(row.get("model_answer", ""))
     category = str(row.get("category", "manual"))
 
-    # RAG 检索（正确性和信息量需要）
-    retrieval = retriever.retrieve(query, category, top_k=top_k)
-    chunks    = retrieval["chunks"] if retrieval["hit"] else []
+    # 第一步：从 answer 提取原子声明
+    claims = claim_extractor.extract(answer, max_claims=max_claims)
+    logger.debug(f"原子声明列表: {claims}")
+
+    # 第二步：对每条声明分别检索，合并去重
+    if claims:
+        chunks, any_hit = retrieve_by_claims(
+            claims, retriever, category, top_k_per_claim, dedupe_max_chunks
+        )
+    else:
+        chunks, any_hit = [], False
+
+    # 第三步：本地未命中时，用 Web 搜索兜底
+    chunk_source = "local"
+    if not any_hit and web_searcher is not None:
+        logger.info("本地向量库未命中，启用 Web 搜索兜底")
+        web_chunks = web_searcher.search(claims if claims else [query])
+        if web_chunks:
+            chunks = web_chunks
+            any_hit = True
+            chunk_source = "web"
 
     # 4 个维度并行执行
     with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
@@ -56,8 +118,10 @@ def eval_single_row(
 
     return {
         **row,
+        "extracted_claims":          json.dumps(claims, ensure_ascii=False),
         "retrieved_chunks":          json.dumps([c["text"][:200] for c in chunks], ensure_ascii=False),
-        "no_hit":                    not retrieval["hit"],
+        "no_hit":                    not any_hit,
+        "chunk_source":              chunk_source,   # "local" / "web" / "none"
         "relevance_pass":            results["relevance"]["pass"],
         "relevance_reason":          results["relevance"]["reason"],
         "correctness_pass":          results["correctness"]["pass"],
@@ -94,9 +158,26 @@ def run_evaluation(
         timeout     = cfg["judge_api"].get("timeout", 30),
         max_retries = cfg["judge_api"].get("max_retries", 3),
     )
-    evaluator   = DimensionEvaluator(client, prompts_dir=cfg["prompts"]["directory"])
-    top_k       = cfg["retrieval"]["top_k"]
-    max_workers = cfg["evaluation"]["max_workers"]
+    evaluator       = DimensionEvaluator(client, prompts_dir=cfg["prompts"]["directory"])
+    claim_extractor = ClaimExtractor(client, prompts_dir=cfg["prompts"]["directory"])
+
+    # 初始化 Web 搜索（可选，仅在 enabled=true 时生效）
+    web_cfg     = cfg.get("web_search", {})
+    web_searcher: "WebSearcher | None" = None
+    if web_cfg.get("enabled", False):
+        ws_api_key = os.environ.get("TAVILY_API_KEY", web_cfg.get("api_key", ""))
+        web_searcher = WebSearcher(
+            backend     = web_cfg.get("backend", "tavily"),
+            api_key     = ws_api_key,
+            max_results = web_cfg.get("max_results_per_claim", 2),
+        )
+        logger.info(f"Web 搜索兜底已启用，后端: {web_cfg.get('backend', 'tavily')}")
+
+    claim_cfg        = cfg.get("claim_extraction", {})
+    max_claims       = claim_cfg.get("max_claims", 8)
+    top_k_per_claim  = claim_cfg.get("top_k_per_claim", 2)
+    dedupe_max_chunks= claim_cfg.get("dedupe_max_chunks", 10)
+    max_workers      = cfg["evaluation"]["max_workers"]
 
     df    = pd.read_csv(input_csv, encoding="utf-8-sig")
     total = len(df)
@@ -110,7 +191,11 @@ def run_evaluation(
         for row_num, (_, row) in enumerate(df.iterrows(), start=1):  # fix: enumerate 保证序号准确
             logger.info(f"[{row_num}/{total}] 评测中: {str(row.get('question', ''))[:50]}")
             try:
-                result = eval_single_row(row.to_dict(), retriever, evaluator, top_k, max_workers)
+                result = eval_single_row(
+                    row.to_dict(), retriever, evaluator, claim_extractor,
+                    top_k_per_claim, dedupe_max_chunks, max_claims, max_workers,
+                    web_searcher=web_searcher,
+                )
             except Exception as e:
                 logger.error(f"第 {row_num} 条评测失败: {e}", exc_info=True)
                 result = {
